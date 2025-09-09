@@ -1,0 +1,46 @@
+use my_test_db
+
+db.users.find({age: {$lt: 30}})
+
+db.users.find({
+    $or: [
+        {parents: 'Tamara'},
+        {parents: 'Petro'}
+    ]
+})
+
+db.users.find({studying: 'js'})
+
+db.users.updateOne(
+    {studying: {$size: 1}},
+    {$push: {studying: 'java'}}
+)
+
+db.users.find({
+    'address.house':
+        {
+            $gte: 1, $lte: 20
+        }
+})
+
+db.users.find({'address.street': /.* .*/})
+
+db.users.deleteMany(
+    {studying: {$exists: false}}
+)
+
+db.users.find({parents:/na$/})
+
+db.users.updateMany(
+    {
+        studying:
+            {$ne: 'python'}
+    },
+    {$push: {studying: 'python'}}
+)
+
+db.users.find().sort({rating:-1,'address.flat':-1}
+)
+
+// db.users.find()
+// db.users.drop()
